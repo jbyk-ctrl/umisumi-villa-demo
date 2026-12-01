@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>海隅 UMISUMI｜三角のプライベートプールヴィラ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+/* VOICE: 静かで上質。旅の宿の案内状のように、余白と細い線。
+   IDEA: 夜の海辺に灯る一棟。写真が主役の建築ブックレット。
+   PICTURE: tailor act の施工写真を大きく。夕景の外観で始まり、夜のテラスで終わる。
+   COLOUR+TYPE: 墨 #141515 と 白漆喰 #F1EEE8、差し色は凪の海の青緑 #2E7D86。明朝見出し+角ゴシック本文。
+   LAYOUT: 全幅の帯を交互に。写真は横スクロールのギャラリー、予約は計算結果を大きく。 */
+:root{color-scheme:light;--sumi:#141515;--sumi2:#1E2121;--line:#343838;--shikkui:#F1EEE8;--paper:#F8F6F2;--stone:#D8D2C7;--ink:#1C1F1F;--mute:#5A6163;--mute-d:#AEB4B3;--sea:#2E7D86;--sea-l:#7CC3C9}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--sumi);color:var(--shikkui);font:16px/1.85 "Zen Kaku Gothic New",system-ui,sans-serif;letter-spacing:.03em;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,20px)}
+.band{padding:clamp(72px,10vw,136px) 0}
+.light{background:var(--shikkui);color:var(--ink)}
+.mincho{font-family:"Shippori Mincho",serif;font-weight:500}
+.en{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:19px;color:var(--sea-l)}
+.light .en{color:var(--sea)}
+h1,h2,h3{font-family:"Shippori Mincho",serif;font-weight:500;margin:0;word-break:keep-all;overflow-wrap:anywhere}
+h2{font-size:clamp(28px,3.4vw,44px);line-height:1.4;margin-top:8px}
+h3{font-size:21px;line-height:1.5}
+p{margin:0}
+.lead{max-width:62ch;margin-top:20px;color:var(--mute-d)}
+.light .lead{color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 28px;border:1px solid currentColor;text-decoration:none;letter-spacing:.1em;font-size:15px;background:none;color:inherit;cursor:pointer;font-family:inherit}
+.btn.solid{background:var(--sea);border-color:var(--sea);color:#fff}
+.btn:hover{opacity:.85}
+:focus-visible{outline:2px solid var(--sea-l);outline-offset:3px}
+.cap{font-size:13px;color:var(--mute-d);margin-top:10px}
+.light .cap{color:var(--mute)}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(20,21,21,.94);border-bottom:1px solid var(--line)}
+.nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 28px;padding-block:12px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo b{font-family:"Shippori Mincho",serif;font-weight:500;font-size:23px;letter-spacing:.2em}
+.logo span{font-family:"Cormorant Garamond",serif;font-size:16px;letter-spacing:.2em;color:var(--mute-d)}
+.links{display:flex;gap:4px 22px;font-size:14px;overflow-x:auto;white-space:nowrap}
+.links{max-width:100%}.links a{flex:none;text-decoration:none;color:#D5D9D8;padding:8px 0}
+.links a.rsv{border:1px solid var(--sea-l);padding:8px 18px;color:#fff}
+/* hero */
+.hero{position:relative;min-height:min(92vh,860px);display:flex;align-items:flex-end;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:35% 55%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,15,15,.86) 0%,rgba(14,15,15,.55) 45%,rgba(14,15,15,.1) 80%),linear-gradient(0deg,rgba(14,15,15,.7),rgba(14,15,15,0) 40%)}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-bottom:clamp(48px,8vw,96px)}
+.hero h1{font-size:clamp(40px,6.4vw,84px);line-height:1.25;letter-spacing:.06em}
+.hero p.lead{color:#D5D9D8;font-size:17px}
+.hero .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.photo-note{position:absolute;right:16px;bottom:12px;z-index:1;font-size:12px;color:#D5D9D8}
+/* grids */
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(32px,6vw,80px)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:clamp(48px,7vw,88px)}
+.duo figure{margin:0}.duo img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.wide{margin:12px 0 0;position:relative}.wide img{width:100%;aspect-ratio:16/7;object-fit:cover}.wide figcaption{position:absolute;left:12px;bottom:12px;background:rgba(20,21,21,.78);color:#fff;font-size:13px;padding:4px 12px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--stone);border:1px solid var(--stone);margin-top:40px}
+.trio div{background:var(--shikkui);padding:26px 24px}
+.trio h3{font-size:19px}
+.trio p{font-size:14px;color:var(--mute);margin-top:6px}
+.founders{display:grid;gap:14px}
+.founder{border:1px solid var(--line);padding:24px;display:grid;grid-template-columns:48px minmax(0,1fr);gap:20px}
+.founder p{font-size:14px;color:var(--mute-d);margin-top:6px}
+/* villa mosaic */
+.mosaic{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);grid-template-rows:1fr 1fr;gap:12px;margin-top:44px;height:clamp(420px,52vw,640px)}
+.mosaic figure{margin:0;position:relative;overflow:hidden}
+.mosaic figure:first-child{grid-row:span 2}
+.mosaic img{width:100%;height:100%;object-fit:cover}
+.mosaic figcaption{position:absolute;left:12px;bottom:12px;background:rgba(20,21,21,.78);color:#fff;font-size:13px;padding:4px 12px}
+.feats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:52px}
+.feats div{border-top:1px solid var(--sea-l);padding-top:16px}
+.feats p{font-size:14px;color:var(--mute-d);margin-top:6px}
+/* gallery */
+.gal-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px}
+.gal-btns{display:flex;gap:8px}
+.gal-btns button{width:48px;height:48px;border:1px solid var(--ink);background:none;cursor:pointer;font-size:20px;color:var(--ink)}
+.gallery{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:36px;padding-bottom:12px}
+.gallery figure{flex:0 0 min(78vw,440px);margin:0;scroll-snap-align:start}
+.gallery img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.gallery figcaption{font-size:13px;color:var(--mute);margin-top:8px}
+.note{margin-top:24px;font-size:13px;color:var(--mute);border-left:0;padding:14px 18px;background:var(--paper)}
+/* experiences */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:36px}
+.tabs button{min-height:44px;padding:8px 22px;border:1px solid var(--line);background:none;color:#D5D9D8;font:inherit;font-size:15px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--shikkui);color:var(--ink);border-color:var(--shikkui)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
+.card{border:1px solid var(--line);padding:24px;display:flex;flex-direction:column;gap:8px;background:var(--sumi2)}
+.card p{font-size:14px;color:var(--mute-d);flex:1}
+.card .price{font-family:"Cormorant Garamond",serif;font-size:22px;color:var(--sea-l);white-space:nowrap;flex:none}
+.tag{align-self:flex-start;font-size:12px;padding:1px 10px;border:1px solid var(--sea-l);color:var(--sea-l)}
+/* seasons / access */
+.seasons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--stone);border:1px solid var(--stone);margin-top:40px}
+.seasons div{background:var(--shikkui);padding:28px 24px}
+.seasons b{font-family:"Shippori Mincho",serif;font-weight:500;font-size:34px;color:var(--sea)}
+.seasons p{font-size:14px;color:var(--mute);margin-top:6px}
+.acc{display:grid}
+.acc div{display:flex;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.acc span:last-child{font-family:"Cormorant Garamond",serif;font-size:21px;color:var(--sea-l);white-space:nowrap}
+/* own */
+.own-list{display:grid;gap:1px;background:var(--stone);border:1px solid var(--stone)}
+.own-list div{background:var(--paper);padding:22px 24px}
+.own-list p{font-size:14px;color:var(--mute);margin-top:4px}
+/* reserve */
+.rsv-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;margin-top:44px}
+.ctrl{display:flex;flex-wrap:wrap;gap:24px}
+.ctrl label,.ctrl .lbl{display:block;font-size:13px;color:var(--mute-d);margin-bottom:8px}
+.seg{display:flex;gap:8px}
+.seg button,.step button{min-height:44px;border:1px solid var(--line);background:none;color:var(--shikkui);font:inherit;font-size:14px;cursor:pointer;padding:6px 14px}
+.seg button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}
+.step{display:flex;align-items:center;gap:10px}
+.step button{width:44px;padding:0;font-size:20px}
+.step output{min-width:44px;text-align:center;font-size:18px}
+.addons{margin-top:28px}
+.addon{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.addon input{width:20px;height:20px;accent-color:var(--sea)}
+.addon small{display:block;font-size:12px;color:var(--mute-d)}
+.addon .v{font-family:"Cormorant Garamond",serif;font-size:20px;white-space:nowrap}
+.sum{border:1px solid var(--sea-l);padding:32px;align-self:start;position:sticky;top:96px}
+.sum .r{display:flex;justify-content:space-between;gap:12px;margin-top:10px;color:#D5D9D8}
+.sum .total{margin-top:20px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.sum .total b{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(34px,4vw,46px);white-space:nowrap}
+.sum .btn{width:100%;margin-top:24px}
+#msg{margin-top:14px;font-size:14px;color:var(--sea-l);min-height:1.5em}
+footer{border-top:1px solid var(--line);padding:48px 0;font-size:13px;color:var(--mute-d)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
+@media (max-width:900px){
+  .cols,.rsv-grid{grid-template-columns:minmax(0,1fr)}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .feats,.seasons{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sum{position:static}
+}
+@media (max-width:600px){
+  .trio,.cards,.feats,.seasons{grid-template-columns:minmax(0,1fr)}
+  .mosaic{grid-template-columns:minmax(0,1fr);grid-template-rows:260px 200px 200px;height:auto}
+  .mosaic figure:first-child{grid-row:auto}
+  .duo{grid-template-columns:minmax(0,1fr)}
+  .wide img{aspect-ratio:4/3}
+  .founder{grid-template-columns:minmax(0,1fr)}
+  .nav{padding-block:8px}
+}
+</style>
+</head>
+<body>
+<header>
+  <nav class="wrap nav" aria-label="メイン">
+    <a class="logo" href="#top">
+      <svg width="28" height="26" viewBox="0 0 28 26" aria-hidden="true"><path d="M14 2 L26 24 H2 Z" fill="none" stroke="#7CC3C9" stroke-width="1.5"/><path d="M6 18 Q10 16 14 18 T22 18" fill="none" stroke="#F1EEE8" stroke-width="1.3"/></svg>
+      <b>海隅</b><span>Umisumi</span>
+    </a>
+    <div class="links">
+      <a href="#concept">コンセプト</a><a href="#story">ストーリー</a><a href="#villa">ヴィラ</a><a href="#design">設計・施工</a><a href="#experience">体験</a><a href="#access">アクセス</a><a href="#own">オーナーシップ</a><a class="rsv" href="#reserve">ご予約</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <img src="img/ai-hero-villa-pool.jpg" alt="海と島々を望む黒い外壁のヴィラとインフィニティプール（完成イメージ）">
+  <div class="wrap">
+    <p class="en">Private pool villa — Misumi, Kumamoto</p>
+    <h1>海の隅で、<br>ひと晩だけの<br>わが家を。</h1>
+    <p class="lead">熊本・三角。天草の島々へ渡る入り江に、一日一組のための一棟を建てます。プールとサウナ、沈む夕陽、夜の海。ここは宿であり、いつかあなたの家になるかもしれない場所です。</p>
+    <div class="row"><a class="btn solid" href="#reserve">空室を確認する</a><a class="btn" href="#concept">コンセプトを読む</a></div>
+  </div>
+  <p class="photo-note">完成イメージ（AI生成）</p>
+</section>
+
+<section class="band light" id="concept">
+  <div class="wrap cols">
+    <div>
+      <p class="en">Stay first. Own later.</p>
+      <h2>泊まれる<br>モデルハウス。</h2>
+    </div>
+    <div>
+      <p>住宅展示場で家を見る時間は、およそ30分。けれど本当にその家を好きになるのは、朝の光で目を覚まし、プールに足を浸し、夜にサウナの熱をほどいたあとかもしれません。</p>
+      <p style="margin-top:18px">海隅は、24〜48時間の滞在そのものが「内覧」になるヴィラです。設計も家具もプールも、すべてそのまま。気に入ったなら、運用実績つきの一棟として、この家を所有することもできます。</p>
+      <div class="trio">
+        <div><h3>泊まる</h3><p>一日一組。プールとサウナを、誰にも気兼ねなく。</p></div>
+        <div><h3>味わう</h3><p>熊本と天草の食・海・手仕事を、ヴィラの中へ。</p></div>
+        <div><h3>住まう</h3><p>心に残ったら、この家ごと。不在時の運用もお任せ。</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="duo">
+      <figure><img src="img/ai-pool-sea.jpg" alt="海へ続くインフィニティプールとデッキチェア（完成イメージ）"><figcaption class="cap">昼 ― 海へ溶けこむインフィニティプール（完成イメージ・AI生成）</figcaption></figure>
+      <figure><img src="img/hero-exterior-dusk.jpg" alt="夕暮れに灯る黒い外壁の平屋（tailor act 施工例）"><figcaption class="cap">夜 ― 灯りが浮かぶ黒い外壁（tailor act 施工例・参考）</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="story">
+  <div class="wrap cols">
+    <div>
+      <p class="en">Brand story</p>
+      <h2>三つの角が、<br><span style="white-space:nowrap">ひとつの家になる。</span></h2>
+      <p class="lead">三角（みすみ）。宇土半島の突端、天草へ渡る最初の橋がかかる町です。明治に石積みの港が築かれ、いまも海の玄関口として静かに佇んでいます。</p>
+      <p class="lead">その名のとおり、私たちも三つの角から集まりました。家を建てる者、土地を見る者、世界に届ける者。それぞれの仕事を持ち寄り、中間を省き、ひとつの家に注ぎ込む。海隅――海のいちばん静かな隅――は、そうして生まれました。</p>
+      <p class="lead">この海には、夏の終わりの夜、沖に灯がゆらめくという「不知火」の言い伝えがあります。遠くから来た人を、そっと迎える灯りでありたいと思っています。</p>
+    </div>
+    <div class="founders">
+      <div class="founder">
+        <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><path d="M6 38 L22 8 L38 38 Z" fill="none" stroke="#7CC3C9" stroke-width="1.5"/><path d="M12 38 V27 M32 38 V27" stroke="#7CC3C9" stroke-width="1.5"/></svg>
+        <div><p class="en" style="margin:0">Architecture</p><h3>建てる ― 陣内</h3><p>建築士・施工会社経営。木造のデザイン建築とプールまでを自社で設計・施工し、品質とコストを両立する。</p></div>
+      </div>
+      <div class="founder">
+        <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><path d="M4 30 Q13 24 22 30 T40 30 M4 37 Q13 31 22 37 T40 37" fill="none" stroke="#7CC3C9" stroke-width="1.5"/><circle cx="22" cy="14" r="6" fill="none" stroke="#7CC3C9" stroke-width="1.5"/></svg>
+        <div><p class="en" style="margin:0">Land</p><h3>見つける ― 春木</h3><p>不動産会社経営。海に直接ひらけた土地を選び、宿として、資産として価値が続く場所をつくる。</p></div>
+      </div>
+      <div class="founder">
+        <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="16" fill="none" stroke="#7CC3C9" stroke-width="1.5"/><ellipse cx="22" cy="22" rx="7" ry="16" fill="none" stroke="#7CC3C9" stroke-width="1.5"/><path d="M6 22 H38" stroke="#7CC3C9" stroke-width="1.5"/></svg>
+        <div><p class="en" style="margin:0">World</p><h3>届ける ― 河野</h3><p>海外マーケティング会社経営。台湾・香港・シンガポール、そして世界の旅人へ、熊本の海を直接届ける。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="villa" style="background:var(--sumi2)">
+  <div class="wrap">
+    <div class="cols" style="align-items:end">
+      <div><p class="en">The villa</p><h2>海に向かって、<br>ひらく家。</h2></div>
+      <p class="lead" style="margin:0">約150坪のオーシャンフロントに、木造のデザイン建築、プライベートプール、サウナ。旅館業法の許可を得た、一年中ひらいている一棟貸しです。勾配天井と間接照明、大きな開口が、海と空を室内へ引き込みます。</p>
+    </div>
+    <div class="mosaic">
+      <figure><img src="img/bright-living.jpg" alt="高窓から陽が差し込むリビング（tailor act 施工例）"><figcaption>リビング ― 高窓から差し込む光</figcaption></figure>
+      <figure><img src="img/bright-ldk.jpg" alt="白いキッチンと木の床のLDK（tailor act 施工例）"><figcaption>キッチン・ダイニング</figcaption></figure>
+      <figure><img src="img/living.jpg" alt="勾配天井と間接照明のリビング（tailor act 施工例）"><figcaption>夜のリビング ― 間接照明</figcaption></figure>
+    </div>
+    <figure class="wide"><img src="img/ai-living-sea.jpg" alt="全面ガラスのリビングからプールと島々の海をのぞむ（完成イメージ）"><figcaption>リビングから、プールと天草の海へ（完成イメージ・AI生成）</figcaption></figure>
+    <p class="cap">室内写真は設計・施工を担う tailor act の施工例（参考イメージ）、海の見える画像はAI生成の完成イメージです。本ヴィラの完成写真は竣工後に掲載します。</p>
+    <div class="feats">
+      <div><h3>プライベートプール</h3><p>ヒートポンプで温度を保ち、夜はライトアップ。水面の向こうに天草の島影。</p></div>
+      <div><h3>サウナと外気浴</h3><p>海風を浴びる外気浴デッキ。熱波師によるアウフグースも手配できます。</p></div>
+      <div><h3>一日一組・一棟貸し</h3><p>スマートロックとオンラインチェックインで、誰にも会わずに到着。定員は設計確定後に掲載。</p></div>
+      <div><h3>多言語バトラー</h3><p>日本語・英語・中国語ほか。24時間のAIコンシェルジュが滞在を支えます。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band light" id="design">
+  <div class="wrap">
+    <div class="gal-head">
+      <div>
+        <p class="en">Design &amp; build — tailor act</p>
+        <h2>この家を建てる、<br>人たちの仕事。</h2>
+        <p class="lead">設計・施工は、熊本で注文住宅を手がける建築設計事務所 tailor act。黒と灰の外壁、光をやわらかく回す間接照明、木と石の素材感。海隅は、その美意識を海辺の一棟に注ぎます。</p>
+      </div>
+      <div class="gal-btns"><button type="button" id="prev" aria-label="前の写真">‹</button><button type="button" id="next" aria-label="次の写真">›</button></div>
+    </div>
+    <div class="gallery" id="gallery" tabindex="0" aria-label="tailor act 施工例ギャラリー"></div>
+    <p class="note">掲載写真は tailor act の過去の施工例で、海隅のヴィラそのものではありません。外観・内装のテイストの参考としてご覧ください。</p>
+  </div>
+</section>
+
+<section class="band" id="experience">
+  <div class="wrap">
+    <p class="en">Experiences</p>
+    <h2>熊本と天草を、<br>ヴィラへ呼ぶ。</h2>
+    <p class="lead">地元のシェフ、船長、職人、セラピストと組んだ滞在体験。ご予約後に届く多言語フォームから、到着前にまとめて手配・決済できます。</p>
+    <figure class="wide" style="margin-top:36px"><img src="img/ai-pool-terrace.jpg" alt="海を望むプールサイドのデイベッド（完成イメージ）"><figcaption>プールサイドで過ごす午後（完成イメージ・AI生成）</figcaption></figure>
+    <div class="tabs" role="tablist" aria-label="体験カテゴリー" id="tabs"></div>
+    <div class="cards" id="cards" role="tabpanel"></div>
+  </div>
+</section>
+
+<section class="band light">
+  <div class="wrap">
+    <p class="en">Four seasons</p>
+    <h2>季節ごとの、海隅。</h2>
+    <div class="seasons">
+      <div><b>春</b><p>凪の海でSUPとカヤック。ゴールデンウィークは早めのご予約を。</p></div>
+      <div><b>夏</b><p>プールに一日中。夕方は貸切クルーズで島々のあいだへ。</p></div>
+      <div><b>秋</b><p>澄んだ夕陽と新酒。球磨焼酎と菊鹿ワインを、海を見ながら。</p></div>
+      <div><b>冬</b><p>温水プールとサウナ。天草の海の幸で、年越しをこの家で。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="access">
+  <div class="wrap cols">
+    <div>
+      <p class="en">Access</p>
+      <h2>近くて、<br>遠い場所。</h2>
+      <p class="lead">熊本市街から車で約50分。空港からも1時間ほどで、天草の入り口にある静かな入り江に着きます。</p>
+      <p class="cap">熊本県宇城市三角町（詳細な住所はご予約確定後にお知らせします）</p>
+    </div>
+    <div class="acc">
+      <div><span>熊本市中心部</span><span>車で約50分</span></div>
+      <div><span>熊本空港（ハイヤー送迎あり）</span><span>約1時間</span></div>
+      <div><span>福岡空港・博多駅（ハイヤー送迎あり）</span><span>要相談</span></div>
+      <div><span>熊本空港・阿蘇からヘリ直行</span><span>要相談</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band light" id="own">
+  <div class="wrap cols" style="align-items:center">
+    <div>
+      <p class="en">Ownership</p>
+      <h2>気に入ったら、<br>この家ごと。</h2>
+      <p class="lead">海隅の一棟一棟は、宿であると同時に、いつか誰かの別荘になるための家です。泊まって確かめたこの空間を、セカンドハウスとして、また運用資産として所有いただけます。</p>
+      <a class="btn" href="#reserve" style="margin-top:28px">オーナー説明会を申し込む</a>
+      <figure style="margin:36px 0 0"><img src="img/ai-terrace-living.jpg" alt="海を見下ろすテラスのアウトドアリビング（完成イメージ）" style="width:100%;aspect-ratio:4/3;object-fit:cover"><figcaption class="cap">海を見下ろすアウトドアリビング（完成イメージ・AI生成）</figcaption></figure>
+    </div>
+    <div class="own-list">
+      <div><h3>ターンキーでお引き渡し</h3><p>家具・家電・プール設備はすべてそのまま。引き渡し前に、壁紙やプールの木部までリフレッシュします。</p></div>
+      <div><h3>運用実績つき</h3><p>稼働率や売上の実績データを開示。数字で確かめてからご判断いただけます。</p></div>
+      <div><h3>不在時は宿として運用</h3><p>ご利用にならない日は、予約・清掃・ゲスト対応まで私たちが代行します。</p></div>
+      <div><h3>海外からのご購入もサポート</h3><p>台湾・香港・シンガポールの提携エージェントと、英語・中国語でご案内します。</p></div>
+      <div><img src="img/exterior-night.jpg" alt="夜景に浮かぶ外構とライティング（tailor act 施工例）" style="width:100%;aspect-ratio:16/10;object-fit:cover"><p>外構とライティングまで一貫して設計（tailor act 施工例・参考）</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="reserve">
+  <div class="wrap">
+    <p class="en">Reservation</p>
+    <h2>滞在と体験を、<br>ひとつの予約で。</h2>
+    <p class="lead">料金は1棟あたり・税込のめやすです。体験は到着前にまとめて事前決済できます。</p>
+    <div class="rsv-grid">
+      <div>
+        <div class="ctrl">
+          <div><span class="lbl">シーズン</span><div class="seg" id="season"><button type="button" data-rate="69000" aria-pressed="true">通常期 ¥69,000〜</button><button type="button" data-rate="95000" aria-pressed="false">繁忙期 ¥95,000〜</button></div></div>
+          <div><span class="lbl">泊数</span><div class="step"><button type="button" data-k="nights" data-d="-1" aria-label="泊数を減らす">−</button><output id="nights">2泊</output><button type="button" data-k="nights" data-d="1" aria-label="泊数を増やす">+</button></div></div>
+          <div><span class="lbl">人数</span><div class="step"><button type="button" data-k="guests" data-d="-1" aria-label="人数を減らす">−</button><output id="guests">4名</output><button type="button" data-k="guests" data-d="1" aria-label="人数を増やす">+</button></div></div>
+        </div>
+        <div class="addons" id="addons"><span class="lbl" style="font-size:13px;color:var(--mute-d)">体験を追加</span></div>
+      </div>
+      <form class="sum" id="sumForm">
+        <p class="en" style="margin:0">Summary</p>
+        <div class="r"><span id="stayLbl">宿泊（2泊・1棟）</span><span id="stay">¥0</span></div>
+        <div class="r"><span>体験・手配</span><span id="add">¥0</span></div>
+        <div class="total"><span>合計（税込）</span><b id="total">¥0</b></div>
+        <button class="btn solid" type="submit">この内容で空室を確認</button>
+        <p id="msg" role="status"></p>
+        <p class="cap">一休.com・Relux・Airbnb・Booking.com でもご予約いただけます。</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><p class="mincho" style="font-size:22px;letter-spacing:.2em;color:var(--shikkui)">海隅 <span class="en" style="font-size:16px">Umisumi</span></p><p>熊本県宇城市三角町　旅館業法 簡易宿所営業許可（取得予定）</p><p>設計・施工：tailor act</p></div>
+    <div><p>本サイトはデモ版です。海辺の画像はAI生成の完成イメージ、室内・外観写真は tailor act の施工例（参考）です。</p><p>日本語 / English / 繁體中文（準備中）</p></div>
+  </div>
+</footer>
+
+<script>
+{
+const yen = v => '¥' + v.toLocaleString('ja-JP');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// Gallery
+const GAL = [
+  ['bright-atrium.jpg','光が落ちる吹き抜け'],
+  ['bright-kitchen.jpg','白いキッチンと明るい床'],
+  ['bright-white-house.jpg','白い箱型の外観'],
+  ['dining.jpg','木の床と黒いダイニング'],
+  ['bath.jpg','大理石調のバスルーム'],
+  ['gallery-exterior-2.jpg','夕景に灯る二階建ての外観'],
+  ['gallery-entry.jpg','黒いパネルの玄関ファサード'],
+  ['gallery-kitchen.jpg','木の天井とアイランドキッチン'],
+  ['gallery-louver.jpg','縦格子と足元の間接照明'],
+  ['gallery-tatami.jpg','間接照明が回る和室'],
+  ['gallery-stair.jpg','吹き抜けとスチール階段'],
+  ['gallery-lounge.jpg','ラウンジチェアのある書斎コーナー'],
+  ['gallery-entrance-dusk.jpg','木目の外壁と夕暮れのアプローチ'],
+  ['exterior-night.jpg','ライトアップされた外構'],
+  ['terrace-night.jpg','夜のアウトドアリビング']
+];
+const gal = document.getElementById('gallery');
+gal.innerHTML = GAL.map(([f,c]) => `<figure><img src="img/${esc(f)}" alt="${esc(c)}（tailor act 施工例）"><figcaption>${esc(c)}</figcaption></figure>`).join('');
+const slide = d => { const w = gal.firstElementChild.getBoundingClientRect().width + 14; gal.scrollBy({left: d * w, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'}); };
+document.getElementById('prev').onclick = () => slide(-1);
+document.getElementById('next').onclick = () => slide(1);
+gal.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { slide(-1); e.preventDefault(); } if (e.key === 'ArrowRight') { slide(1); e.preventDefault(); } });
+
+// Experiences
+const CATS = [
+  ['食', [
+    ['熊本食材のプライベートシェフディナー','県内のシェフがヴィラのキッチンで。あか牛、天草の魚、地の野菜。','¥20,000〜／人'],
+    ['出張鮨職人の握り','天草の朝獲れを、カウンター代わりのダイニングで。','¥25,000〜／人'],
+    ['あか牛・天草大王のBBQセット','プールサイドで焼く、熊本の肉と海の幸。','¥12,000〜／人'],
+    ['移動式 船上プライベートダイニング','シェフとともに船を出し、夕陽の海の上でコースを。','¥150,000〜／隻',1],
+    ['球磨焼酎古酒と菊鹿ワインの試飲','限定バレルを、ソムリエの解説とともに。','¥18,000〜／組',1],
+    ['熊本の和朝食','無農薬野菜と地の魚の朝ごはんを、ヴィラまで。','¥3,500〜／人']]],
+  ['海と空', [
+    ['天草諸島 貸切クルーズ','島々のあいだを抜け、イルカの海へ。','¥120,000〜／隻'],
+    ['カヤック・SUP・釣り船','凪の入り江で、ガイドつきのプライベート手配。','¥15,000〜／人'],
+    ['空港・阿蘇からヘリで直行','空から天草の海へ降りる到着。スカイダイビングも。','¥150,000〜／便',1]]],
+  ['ウェルネス', [
+    ['サウナ アウフグースとスパ','熱波師とセラピストを、ヴィラのサウナに。','¥15,000〜／人'],
+    ['ヴィラ内アロママッサージ','滞在の最後に、部屋でそのまま。','¥12,000〜／60分'],
+    ['海を望む朝のヨガ','デッキで、波の音とともに。','¥10,000〜／回'],
+    ['暗闇スパとサウンドセラピー','灯りを落とした室内で、音に身をゆだねる。','¥25,000〜／組',1]]],
+  ['文化と手配', [
+    ['肥後象嵌・山鹿灯籠の工芸ラボ','職人がヴィラに来て、手仕事を一緒に。','¥20,000〜／組',1],
+    ['老舗酒蔵・焼酎蔵の非公開ツアー','ふだんは入れない蔵の奥へ。','¥15,000〜／人'],
+    ['空港からのハイヤー送迎','熊本空港・福岡空港・博多駅からヴィラまで直行。','¥25,000〜／片道'],
+    ['アニバーサリーの装飾と花','記念日のための花、ケーキ、しつらえ。','¥15,000〜／セット'],
+    ['AI多言語バトラーとキッズケア','滞在中の通訳、手配、こどもの見守りまで。','¥20,000〜／日',1]]]
+];
+const tabs = document.getElementById('tabs'), cards = document.getElementById('cards');
+let cat = 0;
+const renderExp = () => {
+  tabs.innerHTML = CATS.map((c,i) => `<button type="button" role="tab" id="tab${i}" aria-selected="${i===cat}" data-i="${i}">${esc(c[0])}</button>`).join('');
+  cards.setAttribute('aria-labelledby', 'tab' + cat);
+  cards.innerHTML = CATS[cat][1].map(([n,d,p,isNew]) => `<div class="card">${isNew ? '<span class="tag">熊本初</span>' : ''}<h3>${esc(n)}</h3><p>${esc(d)}</p><span class="price">${esc(p)}</span></div>`).join('');
+};
+tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; cat = +b.dataset.i; renderExp(); document.getElementById('tab' + cat).focus(); });
+tabs.addEventListener('keydown', e => { if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; cat = (cat + (e.key === 'ArrowRight' ? 1 : -1) + CATS.length) % CATS.length; renderExp(); document.getElementById('tab' + cat).focus(); });
+renderExp();
+
+// Reservation calculator
+const st = { rate: 69000, nights: 2, guests: 4, on: { chef: true, transfer: true } };
+const LIM = { nights: [1, 7], guests: [1, 8] };
+const ADD = [
+  ['chef','プライベートシェフディナー','¥20,000 × 人数', () => 20000 * st.guests],
+  ['sushi','出張鮨職人の握り','¥25,000 × 人数', () => 25000 * st.guests],
+  ['breakfast','熊本の和朝食','¥3,500 × 人数 × 泊数', () => 3500 * st.guests * st.nights],
+  ['sauna','サウナ アウフグース','¥15,000 × 人数', () => 15000 * st.guests],
+  ['cruise','天草諸島 貸切クルーズ','¥120,000 × 1隻', () => 120000],
+  ['transfer','熊本空港 ハイヤー送迎（往復）','¥25,000 × 2', () => 50000]
+];
+const addBox = document.getElementById('addons');
+addBox.insertAdjacentHTML('beforeend', ADD.map(([id,n,u]) => `<label class="addon" for="a-${id}"><input type="checkbox" id="a-${id}" data-id="${id}"><span>${esc(n)}<small>${esc(u)}</small></span><span class="v" id="v-${id}"></span></label>`).join(''));
+const calc = () => {
+  let add = 0;
+  for (const [id,,,f] of ADD) { const v = f(); document.getElementById('v-' + id).textContent = yen(v); const cb = document.getElementById('a-' + id); cb.checked = !!st.on[id]; if (st.on[id]) add += v; }
+  const stay = st.rate * st.nights;
+  document.getElementById('nights').textContent = st.nights + '泊';
+  document.getElementById('guests').textContent = st.guests + '名';
+  document.getElementById('stayLbl').textContent = `宿泊（${st.nights}泊・1棟）`;
+  document.getElementById('stay').textContent = yen(stay);
+  document.getElementById('add').textContent = yen(add);
+  document.getElementById('total').textContent = yen(stay + add);
+  document.getElementById('msg').textContent = '';
+};
+addBox.addEventListener('change', e => { const id = e.target.dataset.id; if (id) { st.on[id] = e.target.checked; calc(); } });
+document.querySelectorAll('.step button').forEach(b => b.onclick = () => { const k = b.dataset.k, [lo,hi] = LIM[k]; st[k] = Math.min(hi, Math.max(lo, st[k] + +b.dataset.d)); calc(); });
+document.querySelectorAll('#season button').forEach(b => b.onclick = () => { st.rate = +b.dataset.rate; document.querySelectorAll('#season button').forEach(x => x.setAttribute('aria-pressed', x === b)); calc(); });
+document.getElementById('sumForm').addEventListener('submit', e => { e.preventDefault(); document.getElementById('msg').textContent = 'デモ版のため、ここで予約は確定しません。本番では空室カレンダーと事前決済につながります。'; });
+calc();
+}
+</script>
+</body>
+</html>
