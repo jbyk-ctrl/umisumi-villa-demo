@@ -96,7 +96,10 @@ header{position:sticky;top:0;z-index:20;background:rgba(20,21,21,.94);border-bot
 .tag{align-self:flex-start;font-size:12px;padding:1px 10px;border:1px solid var(--sea-l);color:var(--sea-l)}
 /* seasons / access */
 .around{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--stone);border:1px solid var(--stone);margin-top:40px}
-.around article{background:var(--paper);padding:28px 26px;display:grid;gap:10px;align-content:start}
+.around article{background:var(--paper);padding:0 0 28px;display:grid;gap:10px;align-content:start}
+.around article>h3,.around article>p{padding:0 24px}
+.ph{margin:0 0 6px}.ph img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.ph figcaption{font-size:12px;color:var(--mute);padding:6px 24px 0;line-height:1.6}.ph a{color:var(--sea)}
 .around p{font-size:14px;color:var(--mute)}
 .tag-l{display:inline-block;margin-left:10px;font-family:"Zen Kaku Gothic New",sans-serif;font-size:12px;padding:1px 10px;border:1px solid var(--sea);color:var(--sea);vertical-align:middle}
 .seasons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--stone);border:1px solid var(--stone);margin-top:40px}
@@ -269,17 +272,17 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
     <p class="lead">ヴィラの外にも、半日で楽しめる場所がそろっています。</p>
     <div class="around">
       <article>
-        <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 30 H36 M8 30 V20 H32 V30 M12 20 V14 H28 V20 M4 35 Q12 31 20 35 T36 35" fill="none" stroke="#2E7D86" stroke-width="1.5"/></svg>
+        <figure class="ph"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Wharf_of_Misumi_West_Port.jpg/1280px-Wharf_of_Misumi_West_Port.jpg" alt="三角西港の石積み埠頭と中神島・柴尾山" loading="lazy"><figcaption>写真：そらみみ / <a href="https://commons.wikimedia.org/wiki/File:Wharf_of_Misumi_West_Port.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja" target="_blank" rel="noopener">CC BY-SA 4.0</a>）・サイズ変更</figcaption></figure>
         <h3>三角西港<span class="tag-l">世界文化遺産</span></h3>
         <p>明治20年に開港した石積みの港。全長約750mの埠頭や水路、明治の建物が残り、海辺の散歩道として気軽に歩けます。</p>
       </article>
       <article>
-        <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M2 28 H38 M6 28 Q20 6 34 28 M12 28 V20 M20 28 V15 M28 28 V20 M2 34 Q10 31 20 34 T38 34" fill="none" stroke="#2E7D86" stroke-width="1.5"/></svg>
+        <figure class="ph"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Wharf_of_Misumi_West_Port_near_east_waterway.jpg/1280px-Wharf_of_Misumi_West_Port_near_east_waterway.jpg" alt="三角西港の埠頭と、奥に天草へ渡る橋" loading="lazy"><figcaption>三角西港の埠頭から天草への橋を望む。写真：そらみみ / <a href="https://commons.wikimedia.org/wiki/File:Wharf_of_Misumi_West_Port_near_east_waterway.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja" target="_blank" rel="noopener">CC BY-SA 4.0</a>）・サイズ変更</figcaption></figure>
         <h3>天草五橋・天草パールライン</h3>
         <p>本土と天草の島々を5つの橋で結ぶドライブロード。天草松島の多島美を眺めながら、島めぐりやイルカウォッチングへ。</p>
       </article>
       <article>
-        <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20 Q14 8 28 20 Q14 32 4 20 Z M28 20 L36 13 V27 Z" fill="none" stroke="#2E7D86" stroke-width="1.5"/><circle cx="11" cy="18" r="1.2" fill="#2E7D86"/></svg>
+        <figure class="ph"><img src="img/ai-seafood.jpg" alt="刺身の盛り合わせと海鮮丼" loading="lazy"><figcaption>イメージ（AI生成）</figcaption></figure>
         <h3>天草の海の幸</h3>
         <p>有明海と不知火海に囲まれた港町ならではの、新鮮な魚介。港の海鮮丼から、ヴィラでの鮨職人の握りまで。</p>
       </article>
@@ -380,7 +383,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
 <footer>
   <div class="wrap">
     <div><p class="mincho" style="font-size:22px;letter-spacing:.2em;color:var(--shikkui)">海隅 <span class="en" style="font-size:16px">Umisumi</span></p><p>熊本県宇城市三角町　旅館業法 簡易宿所営業許可（取得予定）</p><p>設計・施工：tailor act</p></div>
-    <div><p>本サイトはデモ版です。海辺の画像はAI生成の完成イメージ、室内・外観写真は tailor act の施工例（参考）です。</p><p>日本語 / English / 繁體中文（準備中）</p></div>
+    <div><p>本サイトはデモ版です。海辺・料理の画像はAI生成のイメージ、室内・外観写真は tailor act の施工例（参考）です。</p><p>三角西港の写真：そらみみ / Wikimedia Commons（CC BY-SA 4.0）</p><p>日本語 / English / 繁體中文（準備中）</p></div>
   </div>
 </footer>
 
