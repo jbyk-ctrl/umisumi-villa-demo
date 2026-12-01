@@ -64,7 +64,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(20,21,21,.94);border-bot
 .trio div{background:var(--shikkui);padding:26px 24px}
 .trio h3{font-size:19px}
 .trio p{font-size:14px;color:var(--mute);margin-top:6px}
-.founders{display:grid;gap:14px}
+.founders{display:grid;gap:14px;align-content:start}
 .founder{border:1px solid var(--line);padding:24px;display:grid;grid-template-columns:48px minmax(0,1fr);gap:20px}
 .founder p{font-size:14px;color:var(--mute-d);margin-top:6px}
 /* villa mosaic */
@@ -95,6 +95,10 @@ header{position:sticky;top:0;z-index:20;background:rgba(20,21,21,.94);border-bot
 .card .price{font-family:"Cormorant Garamond",serif;font-size:22px;color:var(--sea-l);white-space:nowrap;flex:none}
 .tag{align-self:flex-start;font-size:12px;padding:1px 10px;border:1px solid var(--sea-l);color:var(--sea-l)}
 /* seasons / access */
+.around{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--stone);border:1px solid var(--stone);margin-top:40px}
+.around article{background:var(--paper);padding:28px 26px;display:grid;gap:10px;align-content:start}
+.around p{font-size:14px;color:var(--mute)}
+.tag-l{display:inline-block;margin-left:10px;font-family:"Zen Kaku Gothic New",sans-serif;font-size:12px;padding:1px 10px;border:1px solid var(--sea);color:var(--sea);vertical-align:middle}
 .seasons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--stone);border:1px solid var(--stone);margin-top:40px}
 .seasons div{background:var(--shikkui);padding:28px 24px}
 .seasons b{font-family:"Shippori Mincho",serif;font-weight:500;font-size:34px;color:var(--sea)}
@@ -136,7 +140,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
   .sum{position:static}
 }
 @media (max-width:600px){
-  .trio,.cards,.feats,.seasons{grid-template-columns:minmax(0,1fr)}
+  .trio,.cards,.feats,.seasons,.around{grid-template-columns:minmax(0,1fr)}
   .mosaic{grid-template-columns:minmax(0,1fr);grid-template-rows:260px 200px 200px;height:auto}
   .mosaic figure:first-child{grid-row:auto}
   .duo{grid-template-columns:minmax(0,1fr)}
@@ -154,7 +158,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
       <b>海隅</b><span>Umisumi</span>
     </a>
     <div class="links">
-      <a href="#concept">コンセプト</a><a href="#story">ストーリー</a><a href="#villa">ヴィラ</a><a href="#design">設計・施工</a><a href="#experience">体験</a><a href="#access">アクセス</a><a href="#own">オーナーシップ</a><a class="rsv" href="#reserve">ご予約</a>
+      <a href="#concept">コンセプト</a><a href="#story">ストーリー</a><a href="#villa">ヴィラ</a><a href="#design">設計・施工</a><a href="#around">周辺</a><a href="#experience">体験</a><a href="#access">アクセス</a><a href="#own">オーナーシップ</a><a class="rsv" href="#reserve">ご予約</a>
     </div>
   </nav>
 </header>
@@ -164,7 +168,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
   <div class="wrap">
     <p class="en">Private pool villa — Misumi, Kumamoto</p>
     <h1>海の隅で、<br>ひと晩だけの<br>わが家を。</h1>
-    <p class="lead">熊本・三角。天草の島々へ渡る入り江に、一日一組のための一棟を建てます。プールとサウナ、沈む夕陽、夜の海。ここは宿であり、いつかあなたの家になるかもしれない場所です。</p>
+    <p class="lead">熊本市内から、少し足を伸ばすだけ。世界遺産・三角西港のそば、天草の島々へ渡る入り江に、一日一組のための一棟を建てます。プールとサウナ、沈む夕陽、夜の海。ここは宿であり、いつかあなたの家になるかもしれない場所です。</p>
     <div class="row"><a class="btn solid" href="#reserve">空室を確認する</a><a class="btn" href="#concept">コンセプトを読む</a></div>
   </div>
   <p class="photo-note">完成イメージ（AI生成）</p>
@@ -199,22 +203,23 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
     <div>
       <p class="en">Brand story</p>
       <h2>三つの角が、<br><span style="white-space:nowrap">ひとつの家になる。</span></h2>
-      <p class="lead">三角（みすみ）。宇土半島の突端、天草へ渡る最初の橋がかかる町です。明治に石積みの港が築かれ、いまも海の玄関口として静かに佇んでいます。</p>
+      <p class="lead">三角（みすみ）。宇土半島の突端、有明海と不知火海が出会う三角ノ瀬戸に面した町です。明治20年、オランダ人技師ムルドルの設計と天草の石工たちの手で築かれた三角西港は、石積みの埠頭や水路がほぼそのまま残り、2015年に「明治日本の産業革命遺産」のひとつとして世界文化遺産に登録されました。</p>
+      <p class="lead">港のすぐ先には天草五橋の1号橋。ここは昔もいまも、天草の島々へ渡る玄関口です。</p>
       <p class="lead">その名のとおり、私たちも三つの角から集まりました。家を建てる者、土地を見る者、世界に届ける者。それぞれの仕事を持ち寄り、中間を省き、ひとつの家に注ぎ込む。海隅――海のいちばん静かな隅――は、そうして生まれました。</p>
       <p class="lead">この海には、夏の終わりの夜、沖に灯がゆらめくという「不知火」の言い伝えがあります。遠くから来た人を、そっと迎える灯りでありたいと思っています。</p>
     </div>
     <div class="founders">
       <div class="founder">
         <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><path d="M6 38 L22 8 L38 38 Z" fill="none" stroke="#7CC3C9" stroke-width="1.5"/><path d="M12 38 V27 M32 38 V27" stroke="#7CC3C9" stroke-width="1.5"/></svg>
-        <div><p class="en" style="margin:0">Architecture</p><h3>建てる ― 陣内</h3><p>建築士・施工会社経営。木造のデザイン建築とプールまでを自社で設計・施工し、品質とコストを両立する。</p></div>
+        <div><p class="en" style="margin:0">Architecture</p><h3>建てる</h3><p>建築と施工のプロ。木造のデザイン建築からプールまでを自社で設計・施工し、品質とコストを両立する。</p></div>
       </div>
       <div class="founder">
         <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><path d="M4 30 Q13 24 22 30 T40 30 M4 37 Q13 31 22 37 T40 37" fill="none" stroke="#7CC3C9" stroke-width="1.5"/><circle cx="22" cy="14" r="6" fill="none" stroke="#7CC3C9" stroke-width="1.5"/></svg>
-        <div><p class="en" style="margin:0">Land</p><h3>見つける ― 春木</h3><p>不動産会社経営。海に直接ひらけた土地を選び、宿として、資産として価値が続く場所をつくる。</p></div>
+        <div><p class="en" style="margin:0">Land</p><h3>見つける</h3><p>不動産のプロ。海に直接ひらけた土地を選び、宿として、資産として価値が続く場所をつくる。</p></div>
       </div>
       <div class="founder">
         <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="16" fill="none" stroke="#7CC3C9" stroke-width="1.5"/><ellipse cx="22" cy="22" rx="7" ry="16" fill="none" stroke="#7CC3C9" stroke-width="1.5"/><path d="M6 22 H38" stroke="#7CC3C9" stroke-width="1.5"/></svg>
-        <div><p class="en" style="margin:0">World</p><h3>届ける ― 河野</h3><p>海外マーケティング会社経営。台湾・香港・シンガポール、そして世界の旅人へ、熊本の海を直接届ける。</p></div>
+        <div><p class="en" style="margin:0">World</p><h3>届ける</h3><p>海外マーケティングのプロ。台湾・香港・シンガポール、そして世界の旅人へ、熊本の海を直接届ける。</p></div>
       </div>
     </div>
   </div>
@@ -257,6 +262,31 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
   </div>
 </section>
 
+<section class="band light" id="around">
+  <div class="wrap">
+    <p class="en">Around Misumi</p>
+    <h2>世界遺産の港と、<br>天草への入り口。</h2>
+    <p class="lead">ヴィラの外にも、半日で楽しめる場所がそろっています。</p>
+    <div class="around">
+      <article>
+        <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 30 H36 M8 30 V20 H32 V30 M12 20 V14 H28 V20 M4 35 Q12 31 20 35 T36 35" fill="none" stroke="#2E7D86" stroke-width="1.5"/></svg>
+        <h3>三角西港<span class="tag-l">世界文化遺産</span></h3>
+        <p>明治20年に開港した石積みの港。全長約750mの埠頭や水路、明治の建物が残り、海辺の散歩道として気軽に歩けます。</p>
+      </article>
+      <article>
+        <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M2 28 H38 M6 28 Q20 6 34 28 M12 28 V20 M20 28 V15 M28 28 V20 M2 34 Q10 31 20 34 T38 34" fill="none" stroke="#2E7D86" stroke-width="1.5"/></svg>
+        <h3>天草五橋・天草パールライン</h3>
+        <p>本土と天草の島々を5つの橋で結ぶドライブロード。天草松島の多島美を眺めながら、島めぐりやイルカウォッチングへ。</p>
+      </article>
+      <article>
+        <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20 Q14 8 28 20 Q14 32 4 20 Z M28 20 L36 13 V27 Z" fill="none" stroke="#2E7D86" stroke-width="1.5"/><circle cx="11" cy="18" r="1.2" fill="#2E7D86"/></svg>
+        <h3>天草の海の幸</h3>
+        <p>有明海と不知火海に囲まれた港町ならではの、新鮮な魚介。港の海鮮丼から、ヴィラでの鮨職人の握りまで。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section class="band" id="experience">
   <div class="wrap">
     <p class="en">Experiences</p>
@@ -286,13 +316,16 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
     <div>
       <p class="en">Access</p>
       <h2>近くて、<br>遠い場所。</h2>
-      <p class="lead">熊本市街から車で約50分。空港からも1時間ほどで、天草の入り口にある静かな入り江に着きます。</p>
+      <p class="lead">熊本市街から車で約50分。週末にふと思い立って出かけられる距離に、日常を忘れるリゾートがあります。空港からも1時間ほど。JR三角線でも三角駅まで来られます。</p>
+      <p class="lead">ヴィラを拠点に、天草五橋を渡って島めぐりへ。世界遺産の三角西港を散歩し、港町の海鮮で昼を済ませ、夕方にはプールに戻る。そんな一日が、ここでは無理なく叶います。</p>
       <p class="cap">熊本県宇城市三角町（詳細な住所はご予約確定後にお知らせします）</p>
     </div>
     <div class="acc">
       <div><span>熊本市中心部</span><span>車で約50分</span></div>
       <div><span>熊本空港（ハイヤー送迎あり）</span><span>約1時間</span></div>
       <div><span>福岡空港・博多駅（ハイヤー送迎あり）</span><span>要相談</span></div>
+      <div><span>世界遺産・三角西港</span><span>すぐそば</span></div>
+      <div><span>天草五橋（天草パールライン）1号橋</span><span>すぐそば</span></div>
       <div><span>熊本空港・阿蘇からヘリ直行</span><span>要相談</span></div>
     </div>
   </div>
