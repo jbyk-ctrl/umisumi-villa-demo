@@ -93,6 +93,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(20,21,21,.94);border-bot
 .card{border:1px solid var(--line);padding:24px;display:flex;flex-direction:column;gap:8px;background:var(--sumi2)}
 .card p{font-size:14px;color:var(--mute-d);flex:1}
 .card .price{font-family:"Cormorant Garamond",serif;font-size:22px;color:var(--sea-l);white-space:nowrap;flex:none}
+.card img.opt{max-width:none;width:calc(100% + 48px);margin:-24px -24px 8px;aspect-ratio:4/3;object-fit:cover}
 .tag{align-self:flex-start;font-size:12px;padding:1px 10px;border:1px solid var(--sea-l);color:var(--sea-l)}
 /* seasons / access */
 .around{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}
@@ -298,6 +299,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
     <p class="en">Experiences</p>
     <h2>熊本と天草を、<br>ヴィラへ呼ぶ。</h2>
     <p class="lead">地元のシェフ、船長、職人、セラピストと組んだ滞在体験。ご予約後に届く多言語フォームから、到着前にまとめて手配・決済できます。</p>
+    <p class="cap">体験の画像はイメージ（AI生成）です。</p>
     <figure class="wide" style="margin-top:36px"><img src="img/ai-pool-terrace.jpg" alt="海を望むプールサイドのデイベッド（完成イメージ）"><figcaption>プールサイドで過ごす午後（完成イメージ・AI生成）</figcaption></figure>
     <div class="tabs" role="tablist" aria-label="体験カテゴリー" id="tabs"></div>
     <div class="cards" id="cards" role="tabpanel"></div>
@@ -423,34 +425,35 @@ gal.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { slide(-1); e
 // Experiences
 const CATS = [
   ['食', [
-    ['熊本食材のプライベートシェフディナー','県内のシェフがヴィラのキッチンで。あか牛、天草の魚、地の野菜。','¥20,000〜／人'],
-    ['出張鮨職人の握り','天草の朝獲れを、カウンター代わりのダイニングで。','¥25,000〜／人'],
-    ['あか牛・天草大王のBBQセット','プールサイドで焼く、熊本の肉と海の幸。','¥12,000〜／人'],
-    ['移動式 船上プライベートダイニング','シェフとともに船を出し、夕陽の海の上でコースを。','¥150,000〜／隻',1],
-    ['球磨焼酎古酒と菊鹿ワインの試飲','限定バレルを、ソムリエの解説とともに。','¥18,000〜／組',1],
-    ['熊本の和朝食','無農薬野菜と地の魚の朝ごはんを、ヴィラまで。','¥3,500〜／人']]],
+    ['熊本食材のプライベートシェフディナー','chef-dinner','県内のシェフがヴィラのキッチンで。あか牛、天草の魚、地の野菜。','¥20,000〜／人'],
+    ['出張鮨職人の握り','sushi','天草の朝獲れを、カウンター代わりのダイニングで。','¥25,000〜／人'],
+    ['あか牛・天草大王のBBQセット','bbq','プールサイドで焼く、熊本の肉と海の幸。','¥12,000〜／人'],
+    ['移動式 船上プライベートダイニング','boat-dining','シェフとともに船を出し、夕陽の海の上でコースを。','¥150,000〜／隻',1],
+    ['球磨焼酎古酒と菊鹿ワインの試飲','shochu-wine','限定バレルを、ソムリエの解説とともに。','¥18,000〜／組',1],
+    ['熊本の和朝食','breakfast','無農薬野菜と地の魚の朝ごはんを、ヴィラまで。','¥3,500〜／人']]],
   ['海と空', [
-    ['天草諸島 貸切クルーズ','島々のあいだを抜け、イルカの海へ。','¥120,000〜／隻'],
-    ['カヤック・SUP・釣り船','凪の入り江で、ガイドつきのプライベート手配。','¥15,000〜／人'],
-    ['空港・阿蘇からヘリで直行','空から天草の海へ降りる到着。スカイダイビングも。','¥150,000〜／便',1]]],
+    ['天草諸島 貸切クルーズ','cruise','島々のあいだを抜け、イルカの海へ。','¥120,000〜／隻'],
+    ['カヤック・SUP・釣り船','kayak-sup','凪の入り江で、ガイドつきのプライベート手配。','¥15,000〜／人'],
+    ['空港・阿蘇からヘリで直行','heli','空から天草の海へ降りる到着。スカイダイビングも。','¥150,000〜／便',1]]],
   ['ウェルネス', [
-    ['サウナ アウフグースとスパ','熱波師とセラピストを、ヴィラのサウナに。','¥15,000〜／人'],
-    ['ヴィラ内アロママッサージ','滞在の最後に、部屋でそのまま。','¥12,000〜／60分'],
-    ['海を望む朝のヨガ','デッキで、波の音とともに。','¥10,000〜／回'],
-    ['暗闇スパとサウンドセラピー','灯りを落とした室内で、音に身をゆだねる。','¥25,000〜／組',1]]],
+    ['サウナ アウフグースとスパ','sauna','熱波師とセラピストを、ヴィラのサウナに。','¥15,000〜／人'],
+    ['ヴィラ内アロママッサージ','massage','滞在の最後に、部屋でそのまま。','¥12,000〜／60分'],
+    ['海を望む朝のヨガ','yoga','デッキで、波の音とともに。','¥10,000〜／回'],
+    ['暗闇スパとサウンドセラピー','sound-spa','灯りを落とした室内で、音に身をゆだねる。','¥25,000〜／組',1]]],
   ['文化と手配', [
-    ['肥後象嵌・山鹿灯籠の工芸ラボ','職人がヴィラに来て、手仕事を一緒に。','¥20,000〜／組',1],
-    ['老舗酒蔵・焼酎蔵の非公開ツアー','ふだんは入れない蔵の奥へ。','¥15,000〜／人'],
-    ['空港からのハイヤー送迎','熊本空港・福岡空港・博多駅からヴィラまで直行。','¥25,000〜／片道'],
-    ['アニバーサリーの装飾と花','記念日のための花、ケーキ、しつらえ。','¥15,000〜／セット'],
-    ['AI多言語バトラーとキッズケア','滞在中の通訳、手配、こどもの見守りまで。','¥20,000〜／日',1]]]
+    ['肥後象嵌・山鹿灯籠の工芸ラボ','craft','職人がヴィラに来て、手仕事を一緒に。','¥20,000〜／組',1],
+    ['老舗酒蔵・焼酎蔵の非公開ツアー','brewery','ふだんは入れない蔵の奥へ。','¥15,000〜／人'],
+    ['空港からのハイヤー送迎','transfer','熊本空港・福岡空港・博多駅からヴィラまで直行。','¥25,000〜／片道'],
+    ['アニバーサリーの装飾と花','anniversary','記念日のための花、ケーキ、しつらえ。','¥15,000〜／セット'],
+    ['AI多言語バトラーとキッズケア','butler','滞在中の通訳、手配、こどもの見守りまで。','¥20,000〜／日',1]]]
 ];
 const tabs = document.getElementById('tabs'), cards = document.getElementById('cards');
 let cat = 0;
 const renderExp = () => {
   tabs.innerHTML = CATS.map((c,i) => `<button type="button" role="tab" id="tab${i}" aria-selected="${i===cat}" data-i="${i}">${esc(c[0])}</button>`).join('');
   cards.setAttribute('aria-labelledby', 'tab' + cat);
-  cards.innerHTML = CATS[cat][1].map(([n,d,p,isNew]) => `<div class="card">${isNew ? '<span class="tag">熊本初</span>' : ''}<h3>${esc(n)}</h3><p>${esc(d)}</p><span class="price">${esc(p)}</span></div>`).join('');
+  cards.innerHTML = CATS[cat][1].map(([n,slug,d,p,isNew]) => `<div class="card"><img class="opt" src="img/opt/${esc(slug)}.jpg" alt="${esc(n)}（イメージ）">${isNew ? '<span class="tag">熊本初</span>' : ''}<h3>${esc(n)}</h3><p>${esc(d)}</p><span class="price">${esc(p)}</span></div>`).join('');
+  cards.querySelectorAll('img.opt').forEach(im => { const drop = () => im.remove(); if (im.complete && !im.naturalWidth) drop(); else im.addEventListener('error', drop); });
 };
 tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; cat = +b.dataset.i; renderExp(); document.getElementById('tab' + cat).focus(); });
 tabs.addEventListener('keydown', e => { if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; cat = (cat + (e.key === 'ArrowRight' ? 1 : -1) + CATS.length) % CATS.length; renderExp(); document.getElementById('tab' + cat).focus(); });
