@@ -95,7 +95,9 @@ header{position:sticky;top:0;z-index:20;background:rgba(20,21,21,.94);border-bot
 .card .price{font-family:"Cormorant Garamond",serif;font-size:22px;color:var(--sea-l);white-space:nowrap;flex:none}
 .tag{align-self:flex-start;font-size:12px;padding:1px 10px;border:1px solid var(--sea-l);color:var(--sea-l)}
 /* seasons / access */
-.around{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--stone);border:1px solid var(--stone);margin-top:40px}
+.around{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}
+.around article{color:var(--ink)}
+#around .wrap{border-top:1px solid var(--line);padding-top:clamp(56px,7vw,96px)}
 .around article{background:var(--paper);padding:0 0 28px;display:grid;gap:10px;align-content:start}
 .around article>h3,.around article>p{padding:0 24px}
 .ph{margin:0 0 6px}.ph img{width:100%;aspect-ratio:4/3;object-fit:cover}
@@ -161,7 +163,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
       <b>海隅</b><span>Umisumi</span>
     </a>
     <div class="links">
-      <a href="#concept">コンセプト</a><a href="#story">ストーリー</a><a href="#villa">ヴィラ</a><a href="#design">設計・施工</a><a href="#around">周辺</a><a href="#experience">体験</a><a href="#access">アクセス</a><a href="#own">オーナーシップ</a><a class="rsv" href="#reserve">ご予約</a>
+      <a href="#concept">コンセプト</a><a href="#story">ストーリー</a><a href="#around">周辺</a><a href="#villa">ヴィラ</a><a href="#design">設計・施工</a><a href="#experience">体験</a><a href="#access">アクセス</a><a href="#own">オーナーシップ</a><a class="rsv" href="#reserve">ご予約</a>
     </div>
   </nav>
 </header>
@@ -228,6 +230,31 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
   </div>
 </section>
 
+<section class="band" id="around" style="padding-top:0">
+  <div class="wrap">
+    <p class="en">Around Misumi</p>
+    <h2>世界遺産の港と、<br>天草への入り口。</h2>
+    <p class="lead">ヴィラの外にも、半日で楽しめる場所がそろっています。</p>
+    <div class="around">
+      <article>
+        <figure class="ph"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Wharf_of_Misumi_West_Port.jpg/1280px-Wharf_of_Misumi_West_Port.jpg" alt="三角西港の石積み埠頭と中神島・柴尾山" loading="lazy"><figcaption>写真：そらみみ / <a href="https://commons.wikimedia.org/wiki/File:Wharf_of_Misumi_West_Port.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja" target="_blank" rel="noopener">CC BY-SA 4.0</a>）・サイズ変更</figcaption></figure>
+        <h3>三角西港<span class="tag-l">世界文化遺産</span></h3>
+        <p>明治20年に開港した石積みの港。全長約750mの埠頭や水路、明治の建物が残り、海辺の散歩道として気軽に歩けます。</p>
+      </article>
+      <article>
+        <figure class="ph"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Tenmon_Bridge.jpg/1280px-Tenmon_Bridge.jpg" alt="天草五橋1号橋・天門橋" loading="lazy"><figcaption>天草五橋1号橋（天門橋）。写真：STA3816 / <a href="https://commons.wikimedia.org/wiki/File:Tenmon_Bridge.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>（<a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja" target="_blank" rel="noopener">CC BY-SA 3.0</a>）・サイズ変更</figcaption></figure>
+        <h3>天草五橋・天草パールライン</h3>
+        <p>本土と天草の島々を5つの橋で結ぶドライブロード。天草松島の多島美を眺めながら、島めぐりやイルカウォッチングへ。</p>
+      </article>
+      <article>
+        <figure class="ph"><img src="img/ai-seafood.jpg" alt="刺身の盛り合わせと海鮮丼" loading="lazy"><figcaption>イメージ（AI生成）</figcaption></figure>
+        <h3>天草の海の幸</h3>
+        <p>有明海と不知火海に囲まれた港町ならではの、新鮮な魚介。港の海鮮丼から、ヴィラでの鮨職人の握りまで。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section class="band" id="villa" style="background:var(--sumi2)">
   <div class="wrap">
     <div class="cols" style="align-items:end">
@@ -265,30 +292,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
   </div>
 </section>
 
-<section class="band light" id="around">
-  <div class="wrap">
-    <p class="en">Around Misumi</p>
-    <h2>世界遺産の港と、<br>天草への入り口。</h2>
-    <p class="lead">ヴィラの外にも、半日で楽しめる場所がそろっています。</p>
-    <div class="around">
-      <article>
-        <figure class="ph"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Wharf_of_Misumi_West_Port.jpg/1280px-Wharf_of_Misumi_West_Port.jpg" alt="三角西港の石積み埠頭と中神島・柴尾山" loading="lazy"><figcaption>写真：そらみみ / <a href="https://commons.wikimedia.org/wiki/File:Wharf_of_Misumi_West_Port.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja" target="_blank" rel="noopener">CC BY-SA 4.0</a>）・サイズ変更</figcaption></figure>
-        <h3>三角西港<span class="tag-l">世界文化遺産</span></h3>
-        <p>明治20年に開港した石積みの港。全長約750mの埠頭や水路、明治の建物が残り、海辺の散歩道として気軽に歩けます。</p>
-      </article>
-      <article>
-        <figure class="ph"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Tenmon_Bridge.jpg/1280px-Tenmon_Bridge.jpg" alt="天草五橋1号橋・天門橋" loading="lazy"><figcaption>天草五橋1号橋（天門橋）。写真：STA3816 / <a href="https://commons.wikimedia.org/wiki/File:Tenmon_Bridge.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>（<a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja" target="_blank" rel="noopener">CC BY-SA 3.0</a>）・サイズ変更</figcaption></figure>
-        <h3>天草五橋・天草パールライン</h3>
-        <p>本土と天草の島々を5つの橋で結ぶドライブロード。天草松島の多島美を眺めながら、島めぐりやイルカウォッチングへ。</p>
-      </article>
-      <article>
-        <figure class="ph"><img src="img/ai-seafood.jpg" alt="刺身の盛り合わせと海鮮丼" loading="lazy"><figcaption>イメージ（AI生成）</figcaption></figure>
-        <h3>天草の海の幸</h3>
-        <p>有明海と不知火海に囲まれた港町ならではの、新鮮な魚介。港の海鮮丼から、ヴィラでの鮨職人の握りまで。</p>
-      </article>
-    </div>
-  </div>
-</section>
 
 <section class="band" id="experience">
   <div class="wrap">
